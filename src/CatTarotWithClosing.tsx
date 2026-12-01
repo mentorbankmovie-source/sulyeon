@@ -19,7 +19,8 @@ const PATCH = { left: 680, top: 562, width: 560, height: 150 };
 // voice: "original" = 고양이 영상 원래 음성
 // "synced" = Higgsfield Seed Audio 1.5가 영상의 입 움직임에 맞춰 새로 만든 성우 음성
 //            (대사 시점이 원본과 같아서 자막 시간도 그대로 쓴다)
-export type CatTarotProps = { voice: "original" | "synced" };
+// "synced-female" = 같은 방식의 여성 성우 음성
+export type CatTarotProps = { voice: "original" | "synced" | "synced-female" };
 
 export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
   const newVoice = voice !== "original";
@@ -32,7 +33,7 @@ export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
             muted={newVoice}
             style={{ width: "100%", height: "100%" }}
           />
-          {newVoice ? <Audio src={staticFile("cat-voice-synced.wav")} /> : null}
+          {newVoice ? <Audio src={staticFile(`cat-voice-${voice}.wav`)} /> : null}
           <Subtitles subtitles={SUBTITLES} />
         </Series.Sequence>
         <Series.Sequence durationInFrames={CLOSING_FRAMES}>
