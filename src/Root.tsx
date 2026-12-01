@@ -42,6 +42,15 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ voice: "converted-female" as const }}
       />
       <Composition
+        id="CatTarotWithClosingNewVoiceV2"
+        component={CatTarotWithClosing}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: "synced-v2" as const }}
+      />
+      <Composition
         id="HelloWorld"
         component={HelloWorld}
         durationInFrames={150}
