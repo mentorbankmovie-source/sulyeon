@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/mentorbankmovie-source/sulyeon#readme",
   "dependencies": {
+    "@fontsource/noto-sans-kr": "^5.3.1",
     "@remotion/cli": "^4.0.548",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
