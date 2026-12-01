@@ -1,5 +1,6 @@
-import { AbsoluteFill, Img, OffthreadVideo, Sequence, Series, staticFile } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, Series, staticFile } from "remotion";
 import { Subtitles } from "./Subtitles";
+import { SUBTITLES, SUBTITLES_NEW_VOICE } from "./subtitles";
 
 export const FPS = 24;
 // 고양이 타로 본편: 721프레임 (30.05초)
@@ -15,13 +16,22 @@ const PATCH_FROM = 326 - CLOSING_START;
 const PATCH_TO = 415 - CLOSING_START;
 const PATCH = { left: 680, top: 562, width: 560, height: 150 };
 
-export const CatTarotWithClosing: React.FC = () => {
+// voice: "original" = 고양이 영상 원래 음성, "seed15" = Higgsfield Seed Audio 1.5로 새로 만든 음성
+export type CatTarotProps = { voice: "original" | "seed15" };
+
+export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
+  const newVoice = voice === "seed15";
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <Series>
         <Series.Sequence durationInFrames={MAIN_FRAMES}>
-          <OffthreadVideo src={staticFile("cat-tarot.mp4")} style={{ width: "100%", height: "100%" }} />
-          <Subtitles />
+          <OffthreadVideo
+            src={staticFile("cat-tarot.mp4")}
+            muted={newVoice}
+            style={{ width: "100%", height: "100%" }}
+          />
+          {newVoice ? <Audio src={staticFile("cat-voice-seed15.wav")} /> : null}
+          <Subtitles subtitles={newVoice ? SUBTITLES_NEW_VOICE : SUBTITLES} />
         </Series.Sequence>
         <Series.Sequence durationInFrames={CLOSING_FRAMES}>
           <OffthreadVideo

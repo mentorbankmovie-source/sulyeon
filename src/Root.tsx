@@ -12,6 +12,16 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1920}
         height={1080}
+        defaultProps={{ voice: "original" as const }}
+      />
+      <Composition
+        id="CatTarotWithClosingNewVoice"
+        component={CatTarotWithClosing}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ voice: "seed15" as const }}
       />
       <Composition
         id="HelloWorld"

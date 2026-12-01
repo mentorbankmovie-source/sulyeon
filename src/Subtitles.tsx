@@ -1,12 +1,12 @@
 import "@fontsource/noto-sans-kr/700.css";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { SUBTITLES } from "./subtitles";
+import type { Subtitle } from "./subtitles";
 
-export const Subtitles: React.FC = () => {
+export const Subtitles: React.FC<{ subtitles: Subtitle[] }> = ({ subtitles }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const sub = SUBTITLES.find((s) => t >= s.start && t < s.end);
+  const sub = subtitles.find((s) => t >= s.start && t < s.end);
   if (!sub) return null;
 
   const fade = 0.12;
