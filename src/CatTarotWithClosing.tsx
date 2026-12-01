@@ -19,8 +19,9 @@ const PATCH = { left: 680, top: 562, width: 560, height: 150 };
 // voice: "original" = 고양이 영상 원래 음성
 // "synced" = Higgsfield Seed Audio 1.5가 영상의 입 움직임에 맞춰 새로 만든 성우 음성
 //            (대사 시점이 원본과 같아서 자막 시간도 그대로 쓴다)
-// "synced-female" = 같은 방식의 여성 성우 음성
-export type CatTarotProps = { voice: "original" | "synced" | "synced-female" };
+// "synced-female" = 같은 방식의 여성 성우 음성 (걸걸한 "점집 왕언니" 캐릭터)
+// "converted-female" = "synced" 남성 연기를 Higgsfield voice_change(Vesper)로 여성 목소리로 바꾼 것
+export type CatTarotProps = { voice: "original" | "synced" | "synced-female" | "converted-female" };
 
 export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
   const newVoice = voice !== "original";
