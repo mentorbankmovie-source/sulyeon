@@ -1,0 +1,21 @@
+# claude/ 로 시작하는 작업 브랜치에 올라오면 main 을 같은 내용으로 자동으로 맞춘다.
+# main 이 이미 다른 내용으로 앞서 있으면(빨리 감기가 안 되면) 덮어쓰지 않고 실패한다.
+name: Sync main
+
+on:
+  push:
+    branches:
+      - "claude/**"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward main
+        run: git push origin "$GITHUB_SHA:refs/heads/main"
