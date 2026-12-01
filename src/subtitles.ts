@@ -15,11 +15,3 @@ export const SUBTITLES: Subtitle[] = [
   { start: 25.68, end: 27.85, text: "이직은 용기, 협상은 눈치." },
   { start: 28.0, end: 28.9, text: "둘 다 챙겨." },
 ];
-
-// Seed Audio 1.5 새 목소리용 자막 시간 (scripts/build-voice.py 가 만든 파일)
-import newVoice from "./subtitles-new-voice.json";
-export const SUBTITLES_BY_VOICE: Record<"original" | "male" | "female", Subtitle[]> = {
-  original: SUBTITLES,
-  male: newVoice.male,
-  female: newVoice.female,
-};

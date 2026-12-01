@@ -1,6 +1,6 @@
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, Series, staticFile } from "remotion";
 import { Subtitles } from "./Subtitles";
-import { SUBTITLES_BY_VOICE } from "./subtitles";
+import { SUBTITLES } from "./subtitles";
 
 export const FPS = 24;
 // 고양이 타로 본편: 721프레임 (30.05초)
@@ -17,8 +17,9 @@ const PATCH_TO = 415 - CLOSING_START;
 const PATCH = { left: 680, top: 562, width: 560, height: 150 };
 
 // voice: "original" = 고양이 영상 원래 음성
-// "male" / "female" = Higgsfield Seed Audio 1.5로 새로 만든 남성 / 여성 캐릭터 목소리
-export type CatTarotProps = { voice: "original" | "male" | "female" };
+// "synced" = Higgsfield Seed Audio 1.5가 영상의 입 움직임에 맞춰 새로 만든 성우 음성
+//            (대사 시점이 원본과 같아서 자막 시간도 그대로 쓴다)
+export type CatTarotProps = { voice: "original" | "synced" };
 
 export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
   const newVoice = voice !== "original";
@@ -31,8 +32,8 @@ export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
             muted={newVoice}
             style={{ width: "100%", height: "100%" }}
           />
-          {newVoice ? <Audio src={staticFile(`cat-voice-${voice}.wav`)} /> : null}
-          <Subtitles subtitles={SUBTITLES_BY_VOICE[voice]} />
+          {newVoice ? <Audio src={staticFile("cat-voice-synced.wav")} /> : null}
+          <Subtitles subtitles={SUBTITLES} />
         </Series.Sequence>
         <Series.Sequence durationInFrames={CLOSING_FRAMES}>
           <OffthreadVideo
