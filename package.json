@@ -8,7 +8,8 @@
     "dev": "remotion studio",
     "render": "remotion render CatTarotWithClosing out/cat-tarot-with-closing.mp4",
     "build": "remotion bundle",
-    "render:newvoice": "remotion render CatTarotWithClosingNewVoice out/cat-tarot-new-voice.mp4"
+    "render:male": "remotion render CatTarotWithClosingMaleVoice out/cat-tarot-male-voice.mp4",
+    "render:female": "remotion render CatTarotWithClosingFemaleVoice out/cat-tarot-female-voice.mp4"
   },
   "repository": {
     "type": "git",
