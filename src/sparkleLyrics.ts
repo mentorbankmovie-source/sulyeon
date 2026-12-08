@@ -14,8 +14,9 @@ const bars = (from: number, count: number, text: string, kind: LyricKind): Lyric
 
 export const SPARKLE_LYRICS: Lyric[] = [
   // 1절
-  { start: 8.6, end: 10.52, text: "병아리가 춤을 춰", kind: "verse" },
-  { start: 10.52, end: 12.5, text: "펭귄도 춤을 춰", kind: "verse" },
+  { start: 8.6, end: 10.71, text: "병아리가 춤을 춰", kind: "verse" },
+  // 펭귄 화면으로 바뀌는 순간(원본 소리 기준 10.71초)에 맞춰 자막을 넘긴다
+  { start: 10.71, end: 12.5, text: "펭귄도 춤을 춰", kind: "verse" },
   { start: 12.5, end: 14.42, text: "개구리가 뛰어올라", kind: "verse" },
   { start: 14.42, end: 16.22, text: "크리스마스가 왔어", kind: "verse" },
   // 후렴 1 (네 마디)
