@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   interpolate,
   OffthreadVideo,
+  Series,
   spring,
   staticFile,
   useCurrentFrame,
@@ -11,7 +12,14 @@ import {
 import { SPARKLE_LYRICS, type Lyric } from "./sparkleLyrics";
 
 export const SPARKLE_FPS = 24;
-export const SPARKLE_FRAMES = 1363;
+const SOURCE_FRAMES = 1363;
+// 원본의 571~690프레임(23.79~28.79초, 햄스터가 "와"를 세 번 하는 구간의 앞 두 번)을 잘라낸다.
+// 두 지점 모두 화면이 바뀌는 곳이고 소리가 비어 있어서 이어 붙여도 티가 나지 않는다.
+const CUT_FROM = 571;
+const CUT_TO = 691;
+export const SPARKLE_FRAMES = SOURCE_FRAMES - (CUT_TO - CUT_FROM);
+// 편집본의 프레임 번호를 원본 프레임 번호로 바꾼다 (가사 시간은 원본 기준으로 적혀 있다)
+const toSourceFrame = (frame: number) => (frame < CUT_FROM ? frame : frame + (CUT_TO - CUT_FROM));
 
 const FONT = "Gaeulsopung";
 loadFont({ family: FONT, url: staticFile("sparkle/GaeulsopungB.otf"), weight: "700" });
@@ -47,8 +55,7 @@ const Star: React.FC<{ x: number; y: number; size: number; phase: number }> = ({
   );
 };
 
-const Line: React.FC<{ lyric: Lyric }> = ({ lyric }) => {
-  const frame = useCurrentFrame();
+const Line: React.FC<{ lyric: Lyric; frame: number }> = ({ lyric, frame }) => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const style = STYLES[lyric.kind];
@@ -91,16 +98,29 @@ const Line: React.FC<{ lyric: Lyric }> = ({ lyric }) => {
 };
 
 export const SparkleLyrics: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = toSourceFrame(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const lyric = SPARKLE_LYRICS.find((l) => t >= l.start && t < l.end);
+  const fill = { width: "100%", height: "100%" } as const;
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      <OffthreadVideo src={staticFile("sparkle/source.mp4")} style={{ width: "100%", height: "100%" }} />
+      <Series>
+        <Series.Sequence durationInFrames={CUT_FROM}>
+          <OffthreadVideo
+            src={staticFile("sparkle/source.mp4")}
+            // 자르는 지점에서 소리가 툭 끊기지 않게 마지막 한 프레임만 줄인다
+            volume={(f) => interpolate(f, [CUT_FROM - 2, CUT_FROM - 1], [1, 0.2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+            style={fill}
+          />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={SOURCE_FRAMES - CUT_TO}>
+          <OffthreadVideo src={staticFile("sparkle/source.mp4")} trimBefore={CUT_TO} style={fill} />
+        </Series.Sequence>
+      </Series>
       {/* 쇼츠·릴스 화면 아래쪽 버튼 영역을 피해서 화면 70% 높이에 놓는다 */}
       <AbsoluteFill style={{ top: 1280, height: 260, justifyContent: "center", alignItems: "center" }}>
-        {lyric ? <Line key={lyric.start} lyric={lyric} /> : null}
+        {lyric ? <Line key={lyric.start} lyric={lyric} frame={frame} /> : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );
