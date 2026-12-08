@@ -1,3 +1,6 @@
 node_modules
 out
 .DS_Store
+
+# 새로 받은 영상과 글씨체는 공개 저장소에 올리지 않는다
+public/sparkle/
