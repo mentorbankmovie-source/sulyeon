@@ -42,6 +42,35 @@ const closingMusicVolume = (f: number) =>
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
+// 사주천궁 엔딩: 로고 화면("— 웬디 —" 제거) → "데이터 해킹위험!" 안내 화면 + 내레이션.
+// 다른 영상 뒤에도 그대로 붙일 수 있다. 길이는 CLOSING_FRAMES.
+export const Closing: React.FC = () => {
+  const fill = { width: "100%", height: "100%" } as const;
+  return (
+    <>
+      <Sequence durationInFrames={CLOSING_VIDEO_FRAMES}>
+        <OffthreadVideo
+          src={staticFile("closing-source.mp4")}
+          trimBefore={CLOSING_START}
+          volume={closingMusicVolume}
+          style={fill}
+        />
+      </Sequence>
+      <Sequence from={CLOSING_VIDEO_FRAMES} durationInFrames={CLOSING_HOLD}>
+        <Freeze frame={0}>
+          <OffthreadVideo src={staticFile("closing-source.mp4")} trimBefore={CLOSING_SOURCE_END - 1} muted style={fill} />
+        </Freeze>
+      </Sequence>
+      <Sequence from={PATCH_FROM} durationInFrames={PATCH_TO - PATCH_FROM} layout="none">
+        <Img src={staticFile("closing-name-patch.png")} style={{ position: "absolute", ...PATCH }} />
+      </Sequence>
+      <Sequence from={NARRATION_FROM} layout="none">
+        <Audio src={staticFile("closing-narration.wav")} />
+      </Sequence>
+    </>
+  );
+};
+
 // 고양이 구간 배경음악: 대사 밑에 작게 깔고 클로징으로 넘어가며 서서히 뺀다
 const BGM_VOLUME = 0.25;
 const BGM_FRAMES = MAIN_FRAMES + 12;
@@ -71,30 +100,7 @@ export const CatTarotWithClosing: React.FC<CatTarotProps> = ({ voice }) => {
           <Subtitles subtitles={SUBTITLES} />
         </Series.Sequence>
         <Series.Sequence durationInFrames={CLOSING_FRAMES}>
-          <Sequence durationInFrames={CLOSING_VIDEO_FRAMES}>
-            <OffthreadVideo
-              src={staticFile("closing-source.mp4")}
-              trimBefore={CLOSING_START}
-              volume={closingMusicVolume}
-              style={fill}
-            />
-          </Sequence>
-          <Sequence from={CLOSING_VIDEO_FRAMES} durationInFrames={CLOSING_HOLD}>
-            <Freeze frame={0}>
-              <OffthreadVideo
-                src={staticFile("closing-source.mp4")}
-                trimBefore={CLOSING_SOURCE_END - 1}
-                muted
-                style={fill}
-              />
-            </Freeze>
-          </Sequence>
-          <Sequence from={PATCH_FROM} durationInFrames={PATCH_TO - PATCH_FROM} layout="none">
-            <Img src={staticFile("closing-name-patch.png")} style={{ position: "absolute", ...PATCH }} />
-          </Sequence>
-          <Sequence from={NARRATION_FROM} layout="none">
-            <Audio src={staticFile("closing-narration.wav")} />
-          </Sequence>
+          <Closing />
         </Series.Sequence>
       </Series>
       <Sequence durationInFrames={BGM_FRAMES} layout="none">
