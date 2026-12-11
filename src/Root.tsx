@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { SparkleLyrics, SPARKLE_FPS, SPARKLE_FRAMES } from "./SparkleLyrics";
 import { CatTarotWithClosing, FPS, TOTAL_FRAMES } from "./CatTarotWithClosing";
+import { SheepFengshui, SHEEP_FRAMES } from "./SheepFengshui";
 import { OfficeAdWithClosing, OFFICE_AD_TOTAL_FRAMES } from "./OfficeAdWithClosing";
 
 export const RemotionRoot: React.FC = () => {
@@ -56,6 +57,14 @@ export const RemotionRoot: React.FC = () => {
         id="OfficeAdWithClosing"
         component={OfficeAdWithClosing}
         durationInFrames={OFFICE_AD_TOTAL_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SheepFengshui"
+        component={SheepFengshui}
+        durationInFrames={SHEEP_FRAMES}
         fps={FPS}
         width={1920}
         height={1080}
