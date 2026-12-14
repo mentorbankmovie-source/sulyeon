@@ -1,4 +1,4 @@
-import { AbsoluteFill, OffthreadVideo, Series, staticFile } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, Series, staticFile } from "remotion";
 import { Subtitles } from "./Subtitles";
 import type { Subtitle } from "./subtitles";
 
@@ -10,15 +10,17 @@ export type AdWithEndingProps = {
   main: string; // public 폴더 기준 본편 파일
   mainFrames: number; // 본편 길이(프레임)
   subtitles: Subtitle[];
+  dub?: string;
 };
 
-export const AdWithEnding: React.FC<AdWithEndingProps> = ({ main, mainFrames, subtitles }) => {
+export const AdWithEnding: React.FC<AdWithEndingProps> = ({ main, mainFrames, subtitles, dub }) => {
   const fill = { width: "100%", height: "100%" } as const;
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <Series>
         <Series.Sequence durationInFrames={mainFrames}>
-          <OffthreadVideo src={staticFile(main)} style={fill} />
+          <OffthreadVideo src={staticFile(main)} style={fill} muted={Boolean(dub)} />
+            {dub ? <Audio src={staticFile(dub)} /> : null}
           <Subtitles subtitles={subtitles} />
         </Series.Sequence>
         <Series.Sequence durationInFrames={MOON_ENDING_FRAMES}>
