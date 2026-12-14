@@ -7,7 +7,7 @@ export const FAMILY_SUBTITLES: Subtitle[] = [
   { start: 8.0, end: 9.6, text: "엄마, 왜 그래?" },
   { start: 11.2, end: 13.95, text: "어머니, 제가 뭐 잘못했어요?" },
   { start: 15.3, end: 17.85, text: "재물운이 우리 집에서 제일 좋다더라." },
-  { start: 18.4, end: 19.85, text: "올해 살림은 네가 맡아라." },
+  { start: 18.4, end: 19.85, text: "내년 살림은 네가 맡아라." },
   { start: 20.05, end: 21.1, text: "엄마, 나는?" },
   { start: 21.25, end: 22.4, text: "너는 삼재야." },
   { start: 22.7, end: 24.45, text: "아들은 삼재, 며느리는 재물운." },
