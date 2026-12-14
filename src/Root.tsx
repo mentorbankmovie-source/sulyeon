@@ -4,6 +4,8 @@ import { SparkleLyrics, SPARKLE_FPS, SPARKLE_FRAMES } from "./SparkleLyrics";
 import { CatTarotWithClosing, FPS, TOTAL_FRAMES } from "./CatTarotWithClosing";
 import { SajuEndCard, END_CARD_FPS, END_CARD_FRAMES } from "./SajuEndCard";
 import { SheepFengshui, SHEEP_FRAMES } from "./SheepFengshui";
+import { AdWithEnding, MOON_ENDING_FRAMES } from "./AdWithEnding";
+import { RABBIT_SUBTITLES } from "./rabbitSubtitles";
 import { SheepWithEnding, SHEEP_WITH_ENDING_FRAMES } from "./SheepWithEnding";
 import { OfficeAdWithClosing, OFFICE_AD_TOTAL_FRAMES } from "./OfficeAdWithClosing";
 
@@ -96,6 +98,15 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="RabbitWithEnding"
+        component={AdWithEnding}
+        durationInFrames={721 + MOON_ENDING_FRAMES}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ main: "rabbit/main.mp4", mainFrames: 721, subtitles: RABBIT_SUBTITLES }}
       />
       <Composition
         id="SparkleLyrics"
