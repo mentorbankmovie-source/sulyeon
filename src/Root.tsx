@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { SparkleLyrics, SPARKLE_FPS, SPARKLE_FRAMES } from "./SparkleLyrics";
 import { CatTarotWithClosing, FPS, TOTAL_FRAMES } from "./CatTarotWithClosing";
+import { SajuEndCard, END_CARD_FPS, END_CARD_FRAMES } from "./SajuEndCard";
 import { SheepFengshui, SHEEP_FRAMES } from "./SheepFengshui";
 import { OfficeAdWithClosing, OFFICE_AD_TOTAL_FRAMES } from "./OfficeAdWithClosing";
 
@@ -68,6 +69,24 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="SajuEndCardMoon"
+        component={SajuEndCard}
+        durationInFrames={END_CARD_FRAMES}
+        fps={END_CARD_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ theme: "moon" as const }}
+      />
+      <Composition
+        id="SajuEndCardDawn"
+        component={SajuEndCard}
+        durationInFrames={END_CARD_FRAMES}
+        fps={END_CARD_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ theme: "dawn" as const }}
       />
       <Composition
         id="SparkleLyrics"
