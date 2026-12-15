@@ -1,6 +1,5 @@
 import "@fontsource/noto-sans-kr/700.css";
 import "@fontsource/noto-sans-kr/900.css";
-import "@fontsource/noto-serif-kr/900.css";
 import { AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { MOON_ENDING_FRAMES } from "./AdWithEnding";
 
@@ -25,7 +24,7 @@ const LINES: Line[] = [
   { start: 0.25, end: 4.35, who: "woman", text: "요즘 AI 어떻게 사용하세요?" },
   { start: 5.8, end: 8.35, who: "ai", text: "2027년은 변화와 기회의 해입니다." },
   { start: 8.5, end: 9.7, who: "woman", text: "그래서 언제?" },
-  { start: 11.1, end: 13.45, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
+  { start: 9.85, end: 12.1, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
   { start: 13.95, end: 15.5, who: "saju", text: "정미년, 불 기운 들어와." },
   { start: 15.52, end: 16.9, who: "saju", text: "3월엔 사람 조심," },
   { start: 16.92, end: 18.28, who: "saju", text: "5월엔 돈 들어오고," },
@@ -136,44 +135,6 @@ const SwitchLine: React.FC = () => {
   );
 };
 
-// "AI는 방향, 사주는 타이밍" 대사에 맞춰 나오는 비교 카드 두 장
-const COMPARE_START = 21.7;
-const COMPARE_END = 23.95;
-const Compare: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
-  const o = interpolate(t, [COMPARE_START, COMPARE_START + 0.18, COMPARE_END - 0.2, COMPARE_END], [0, 1, 1, 0], clamp);
-  const pop = (at: number) => spring({ frame: frame - Math.round(at * fps), fps, config: { damping: 14, stiffness: 160, mass: 0.7 } });
-  const card = (color: string, bg: string, title: string, titleFont: string, mark: string, text: string, p: number): React.ReactNode => (
-    <div
-      style={{
-        width: 480,
-        transform: `scale(${interpolate(p, [0, 1], [0.6, 1])})`,
-        opacity: p,
-        background: bg,
-        border: `4px solid ${color}`,
-        borderRadius: 26,
-        padding: "20px 8px 26px",
-        textAlign: "center",
-        boxShadow: `0 0 30px ${color}66`,
-      }}
-    >
-      <div style={{ fontFamily: titleFont, fontWeight: 900, fontSize: 52, color }}>{title}</div>
-      <div style={{ fontFamily: sans, fontWeight: 900, fontSize: 62, color: "#ffffff", marginTop: 6, whiteSpace: "nowrap" }}>
-        <span style={{ color }}>{mark}</span> {text}
-      </div>
-    </div>
-  );
-  return (
-    <AbsoluteFill style={{ opacity: o, alignItems: "center" }}>
-      <div style={{ position: "absolute", top: 1215, display: "flex", gap: 26, alignItems: "center" }}>
-        {card("#7cc6ff", "rgba(6,18,38,0.88)", "AI 사주", sans, "△", "큰 흐름만", pop(COMPARE_START + 0.05))}
-        {card(GOLD, "rgba(40,14,6,0.88)", "사주천궁", "'Noto Serif KR', serif", "✔", "타이밍까지", pop(COMPARE_START + 0.95))}
-      </div>
-    </AbsoluteFill>
-  );
-};
 
 // 가로 엔딩을 세로 화면에: 뒤에는 흐리게 확대한 같은 영상, 가운데에 원래 영상
 const VerticalEnding: React.FC = () => {
@@ -198,7 +159,6 @@ export const AiVsSaju: React.FC = () => (
       <OffthreadVideo src={staticFile("aivs/main.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       <AiStatus />
       <SwitchLine />
-      <Compare />
       <Captions />
     </Sequence>
     <Sequence from={AI_VS_MAIN_FRAMES}>
