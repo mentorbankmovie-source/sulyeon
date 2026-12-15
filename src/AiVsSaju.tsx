@@ -1,139 +1,130 @@
 import "@fontsource/noto-sans-kr/700.css";
 import "@fontsource/noto-sans-kr/900.css";
-import "@fontsource/noto-serif-kr/900.css";
-import { AbsoluteFill, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { MOON_ENDING_FRAMES } from "./AdWithEnding";
 
-// AI 사주 vs 사주천궁 비교 광고 (세로 30초).
-// 원본 영상 위에 "누가 답하는지"와 "답의 차이"가 한눈에 보이도록 표시를 얹는다.
-export const AI_VS_FRAMES = 721;
+// AI 사주 vs 사주천궁 비교 광고 (세로). 본편 30초 + 달 엔딩 8초.
+// 화면 표시는 최소로: AI 구간의 "AI 사용중" 표시, 전환 문구 한 줄, 아래 자막.
+// 대비는 자막 색(AI 답 = 하늘색, 사주 선생님 답 = 금색)으로 준다.
+export const AI_VS_MAIN_FRAMES = 721;
+export const AI_VS_FRAMES = AI_VS_MAIN_FRAMES + MOON_ENDING_FRAMES;
 
-const AI_START = 5.04; // AI 구간 시작
-const SAJU_START = 13.875; // 사주천궁(고양이 선생님) 구간 시작
-const SAJU_END = 19.667; // 여자 놀라는 장면으로 넘어감
-const COMPARE_START = 21.7; // "AI는 방향, 사주는 타이밍"
-const COMPARE_END = 23.95;
+const AI_START = 5.04;
+const SAJU_START = 13.875;
 
-const BLUE = "#4fb4ff";
-const GOLD = "#f5c451";
+const BLUE = "#9fd8ff";
+const GOLD = "#ffd97a";
 const sans = "'Noto Sans KR', sans-serif";
-const serif = "'Noto Serif KR', serif";
-
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// 구간 동안만 보이고 앞뒤로 살짝 페이드
-const useWindow = (start: number, end: number, fade = 0.18) => {
+type Who = "woman" | "ai" | "saju";
+type Line = { start: number; end: number; who: Who; text: string };
+
+const LINES: Line[] = [
+  { start: 0.5, end: 4.3, who: "woman", text: "요즘 AI 어떻게 사용하세요?" },
+  { start: 5.8, end: 8.35, who: "ai", text: "2027년은 변화와 기회의 해입니다." },
+  { start: 8.5, end: 9.7, who: "woman", text: "그래서 언제?" },
+  { start: 11.1, end: 13.45, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
+  { start: 13.95, end: 15.5, who: "saju", text: "정미년, 불 기운 들어와." },
+  { start: 15.52, end: 16.9, who: "saju", text: "3월엔 사람 조심," },
+  { start: 16.92, end: 18.28, who: "saju", text: "5월엔 돈 들어오고," },
+  { start: 18.3, end: 19.65, who: "saju", text: "9월엔 이직 문 열려." },
+  { start: 20.2, end: 21.55, who: "woman", text: "월까지 나와요?" },
+  { start: 21.7, end: 23.9, who: "saju", text: "AI는 방향, 사주는 타이밍." },
+  { start: 24.1, end: 25.08, who: "saju", text: "운은 누구한테나 와." },
+  { start: 25.1, end: 27.45, who: "saju", text: "언제 오는지 아는 사람만 잡지." },
+  { start: 27.5, end: 29.8, who: "saju", text: "2027년, 사주천궁." },
+];
+
+const COLOR: Record<Who, string> = { woman: "#ffffff", ai: BLUE, saju: GOLD };
+
+// 아래 자막 (세로 화면용)
+const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  return interpolate(t, [start, start + fade, end - fade, end], [0, 1, 1, 0], clamp);
-};
-
-// 시작 시점에 튀어나오는 스프링 (0→1)
-const usePop = (start: number) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: frame - Math.round(start * fps), fps, config: { damping: 13, stiffness: 170, mass: 0.7 } });
-};
-
-// 화면 테두리 색: 파랑(AI) / 금색(사주천궁)
-const Frame: React.FC<{ start: number; end: number; color: string }> = ({ start, end, color }) => {
-  const o = useWindow(start, end, 0.25);
+  const line = LINES.find((l) => t >= l.start && t < l.end);
+  if (!line) return null;
+  const o = interpolate(t, [line.start, line.start + 0.12, line.end - 0.12, line.end], [0, 1, 1, 0], clamp);
   return (
-    <AbsoluteFill
-      style={{
-        opacity: o,
-        border: `14px solid ${color}`,
-        boxShadow: `inset 0 0 90px ${color}88`,
-        boxSizing: "border-box",
-      }}
-    />
-  );
-};
-
-// 위쪽 이름표: 지금 누가 답하는지
-const Badge: React.FC<{ start: number; end: number; color: string; small: string; big: string; bigFont: string; dark?: boolean }> = ({
-  start,
-  end,
-  color,
-  small,
-  big,
-  bigFont,
-  dark,
-}) => {
-  const o = useWindow(start, end);
-  const pop = usePop(start);
-  return (
-    <AbsoluteFill style={{ alignItems: "center", opacity: o }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330 }}>
       <div
         style={{
-          marginTop: 70,
-          transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])})`,
-          background: dark ? "rgba(6,18,38,0.88)" : "rgba(40,14,6,0.88)",
-          border: `5px solid ${color}`,
-          borderRadius: 28,
-          padding: "14px 44px 18px",
+          opacity: o,
+          maxWidth: 960,
+          background: "rgba(0,0,0,0.55)",
+          borderRadius: 16,
+          padding: "14px 30px 18px",
+          fontFamily: sans,
+          fontWeight: 700,
+          fontSize: 58,
+          lineHeight: 1.3,
+          color: COLOR[line.who],
           textAlign: "center",
-          boxShadow: `0 0 40px ${color}99`,
+          wordBreak: "keep-all",
         }}
       >
-        <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 34, color: "#ffffff", letterSpacing: 2 }}>{small}</div>
-        <div style={{ fontFamily: bigFont, fontWeight: 900, fontSize: 76, color, lineHeight: 1.15 }}>{big}</div>
+        {line.text}
       </div>
     </AbsoluteFill>
   );
 };
 
-// 답의 평가 딱지 (✕ 또는 ✔)
-const Chip: React.FC<{ start: number; end: number; top: number; ok: boolean; text: string }> = ({ start, end, top, ok, text }) => {
-  const o = useWindow(start, end, 0.15);
-  const pop = usePop(start);
-  const color = ok ? GOLD : "#ff5a5a";
+// AI 구간: 홀로그램 화면에 떠 있는 상태 표시처럼 보이는 작은 "● AI 사용중"
+const AiStatus: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const o = interpolate(t, [AI_START, AI_START + 0.3, SAJU_START - 0.2, SAJU_START], [0, 1, 1, 0], clamp);
+  const blink = 0.55 + 0.45 * Math.sin(t * Math.PI * 2);
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: o }}>
       <div
         style={{
-          position: "absolute",
-          top,
-          transform: `scale(${interpolate(pop, [0, 1], [1.5, 1])}) rotate(${ok ? 0 : -3}deg)`,
+          marginTop: 52,
           display: "flex",
           alignItems: "center",
-          gap: 20,
-          background: ok ? "rgba(40,14,6,0.9)" : "rgba(30,6,10,0.9)",
-          border: `5px solid ${color}`,
-          borderRadius: 22,
-          padding: "12px 34px 16px",
-          boxShadow: "0 8px 30px rgba(0,0,0,0.6)",
+          gap: 18,
+          padding: "8px 30px 12px",
+          borderRadius: 40,
+          background: "rgba(4,14,32,0.55)",
+          fontFamily: sans,
+          fontWeight: 700,
+          fontSize: 50,
+          letterSpacing: 6,
+          color: "#d6efff",
+          textShadow: "0 0 18px rgba(79,180,255,0.9), 0 2px 10px rgba(0,0,0,0.8)",
         }}
       >
-        <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 64, color, lineHeight: 1 }}>{ok ? "✔" : "✕"}</span>
-        <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 60, color: "#ffffff", whiteSpace: "nowrap" }}>{text}</span>
+        <span style={{ width: 20, height: 20, borderRadius: 10, background: BLUE, opacity: blink, boxShadow: "0 0 16px #4fb4ff" }} />
+        AI 사용중
       </div>
     </AbsoluteFill>
   );
 };
 
-// 장면이 바뀌는 순간: 금빛 번쩍 + "같은 질문, 사주천궁에 물어보니"
-const Switch: React.FC = () => {
+// 전환 문구 한 줄: "같은 질문, 사주천궁에 물어보니" (카드 없이 글자만)
+const SwitchLine: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const flash = interpolate(t, [SAJU_START - 0.04, SAJU_START + 0.04, SAJU_START + 0.45], [0, 0.85, 0], clamp);
-  const o = useWindow(SAJU_START, SAJU_START + 1.7, 0.15);
-  const pop = usePop(SAJU_START);
+  const end = SAJU_START + 2.6;
+  const o = interpolate(t, [SAJU_START, SAJU_START + 0.25, end - 0.4, end], [0, 1, 1, 0], clamp);
+  const pop = spring({ frame: frame - Math.round(SAJU_START * fps), fps, config: { damping: 18, stiffness: 120 } });
+  const glow = interpolate(t, [SAJU_START - 0.05, SAJU_START + 0.05, SAJU_START + 0.6], [0, 0.35, 0], clamp);
   return (
     <>
-      <AbsoluteFill style={{ background: "radial-gradient(circle, #fff6d6 0%, #f5c451 70%)", opacity: flash }} />
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, #ffe9b0 0%, rgba(245,196,81,0) 75%)", opacity: glow }} />
       <AbsoluteFill style={{ alignItems: "center", opacity: o }}>
         <div
           style={{
-            position: "absolute",
-            top: 330,
-            transform: `scale(${interpolate(pop, [0, 1], [0.7, 1])})`,
+            marginTop: 150,
+            transform: `translateY(${interpolate(pop, [0, 1], [24, 0])}px)`,
             fontFamily: sans,
             fontWeight: 900,
-            fontSize: 62,
-            color: "#ffffff",
-            textShadow: "0 4px 18px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.9)",
+            fontSize: 60,
+            color: "#fff8e6",
+            textShadow: "0 3px 16px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.9)",
             whiteSpace: "nowrap",
           }}
         >
@@ -144,60 +135,33 @@ const Switch: React.FC = () => {
   );
 };
 
-// "AI는 방향, 사주는 타이밍" 비교 카드
-const Compare: React.FC = () => {
-  const o = useWindow(COMPARE_START, COMPARE_END);
-  const left = usePop(COMPARE_START + 0.05);
-  const right = usePop(COMPARE_START + 0.95);
-  const card = (color: string, bg: string, title: string, titleFont: string, mark: string, text: string, p: number): React.ReactNode => (
-    <div
-      style={{
-        width: 470,
-        transform: `scale(${interpolate(p, [0, 1], [0.5, 1])})`,
-        opacity: p,
-        background: bg,
-        border: `5px solid ${color}`,
-        borderRadius: 26,
-        padding: "22px 10px 26px",
-        textAlign: "center",
-        boxShadow: `0 0 36px ${color}88`,
-      }}
-    >
-      <div style={{ fontFamily: titleFont, fontWeight: 900, fontSize: 56, color }}>{title}</div>
-      <div style={{ fontFamily: sans, fontWeight: 900, fontSize: 66, color: "#ffffff", marginTop: 6, whiteSpace: "nowrap" }}>
-        <span style={{ color }}>{mark}</span> {text}
-      </div>
-    </div>
-  );
+// 가로 엔딩을 세로 화면에: 뒤에는 흐리게 확대한 같은 영상, 가운데에 원래 영상
+const VerticalEnding: React.FC = () => {
+  const src = staticFile("endcard/ending-logo-notice.mp4");
   return (
-    <AbsoluteFill style={{ opacity: o, alignItems: "center" }}>
-      <div style={{ position: "absolute", top: 1240, display: "flex", gap: 28, alignItems: "center" }}>
-        {card(BLUE, "rgba(6,18,38,0.92)", "AI 사주", sans, "△", "방향만", left)}
-        {card(GOLD, "rgba(40,14,6,0.92)", "사주천궁", serif, "✔", "타이밍까지", right)}
-      </div>
+    <AbsoluteFill style={{ backgroundColor: "#0b1024" }}>
+      <OffthreadVideo
+        src={src}
+        muted
+        style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(38px) brightness(0.6)", transform: "scale(1.15)" }}
+      />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <OffthreadVideo src={src} style={{ width: 1080, height: 607.5, boxShadow: "0 0 80px rgba(0,0,0,0.55)" }} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
 export const AiVsSaju: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
-    <OffthreadVideo src={staticFile("aivs/main.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-
-    {/* 1부: AI에게 물어봄 (차가운 파랑) */}
-    <Frame start={AI_START} end={SAJU_START} color={BLUE} />
-    <Badge start={AI_START} end={SAJU_START} color={BLUE} small="먼저" big="AI 사주" bigFont={sans} dark />
-    <Chip start={6.7} end={9.75} top={1330} ok={false} text="두루뭉술한 답" />
-    <Chip start={11.9} end={SAJU_START} top={1330} ok={false} text="언제인지는 몰라요" />
-
-    {/* 2부: 사주천궁 선생님에게 물어봄 (따뜻한 금색) */}
-    <Switch />
-    <Frame start={SAJU_START} end={SAJU_END} color={GOLD} />
-    <Badge start={SAJU_START} end={SAJU_END} color={GOLD} small="같은 질문" big="사주천궁" bigFont={serif} />
-    <Chip start={15.6} end={SAJU_END} top={1210} ok text="3월 사람 조심" />
-    <Chip start={16.95} end={SAJU_END} top={1345} ok text="5월 돈 들어옴" />
-    <Chip start={18.3} end={SAJU_END} top={1480} ok text="9월 이직 문 열림" />
-
-    {/* 3부: 한 줄 비교 */}
-    <Compare />
+    <Sequence durationInFrames={AI_VS_MAIN_FRAMES}>
+      <OffthreadVideo src={staticFile("aivs/main.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <AiStatus />
+      <SwitchLine />
+      <Captions />
+    </Sequence>
+    <Sequence from={AI_VS_MAIN_FRAMES}>
+      <VerticalEnding />
+    </Sequence>
   </AbsoluteFill>
 );
