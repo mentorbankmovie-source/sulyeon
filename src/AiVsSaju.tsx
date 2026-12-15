@@ -6,11 +6,11 @@ import { MOON_ENDING_FRAMES } from "./AdWithEnding";
 // AI 사주 vs 사주천궁 비교 광고 (세로). 본편 30초 + 달 엔딩 8초.
 // 화면 표시는 최소로: AI 구간의 "AI 사용중" 표시, 전환 문구 한 줄, 아래 자막.
 // 대비는 자막 색(AI 답 = 하늘색, 사주 선생님 답 = 금색)으로 준다.
-export const AI_VS_MAIN_FRAMES = 721;
+export const AI_VS_MAIN_FRAMES = 736; // 원본 721 + 한숨 장면을 늘린 15프레임
 export const AI_VS_FRAMES = AI_VS_MAIN_FRAMES + MOON_ENDING_FRAMES;
 
 const AI_START = 5.04;
-const SAJU_START = 13.875;
+const SAJU_START = 14.5;
 
 const BLUE = "#9fd8ff";
 const GOLD = "#ffd97a";
@@ -25,15 +25,15 @@ const LINES: Line[] = [
   { start: 5.8, end: 8.35, who: "ai", text: "2027년은 변화와 기회의 해입니다." },
   { start: 8.5, end: 9.7, who: "woman", text: "그래서 언제?" },
   { start: 9.85, end: 12.1, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
-  { start: 13.95, end: 15.5, who: "saju", text: "정미년, 불 기운 들어와." },
-  { start: 15.52, end: 16.9, who: "saju", text: "3월엔 사람 조심," },
-  { start: 16.92, end: 18.28, who: "saju", text: "5월엔 돈 들어오고," },
-  { start: 18.3, end: 19.65, who: "saju", text: "9월엔 이직 문 열려." },
-  { start: 20.2, end: 21.55, who: "woman", text: "월까지 나와요?" },
-  { start: 21.7, end: 23.9, who: "saju", text: "AI는 방향, 사주는 타이밍." },
-  { start: 24.1, end: 25.08, who: "saju", text: "운은 누구한테나 와." },
-  { start: 25.1, end: 27.45, who: "saju", text: "언제 오는지 아는 사람만 잡지." },
-  { start: 27.5, end: 29.8, who: "saju", text: "2027년, 사주천궁." },
+  { start: 14.575, end: 16.125, who: "saju", text: "정미년, 불 기운 들어와." },
+  { start: 16.145, end: 17.525, who: "saju", text: "3월엔 사람 조심," },
+  { start: 17.545, end: 18.905, who: "saju", text: "5월엔 돈 들어오고," },
+  { start: 18.925, end: 20.275, who: "saju", text: "9월엔 이직 문 열려." },
+  { start: 20.825, end: 22.175, who: "woman", text: "월까지 나와요?" },
+  { start: 22.325, end: 24.525, who: "saju", text: "AI는 방향, 사주는 타이밍." },
+  { start: 24.725, end: 25.705, who: "saju", text: "운은 누구한테나 와." },
+  { start: 25.725, end: 28.075, who: "saju", text: "언제 오는지 아는 사람만 잡지." },
+  { start: 28.125, end: 30.425, who: "saju", text: "2027년, 사주천궁." },
 ];
 
 const COLOR: Record<Who, string> = { woman: "#ffffff", ai: BLUE, saju: GOLD };
