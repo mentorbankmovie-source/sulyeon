@@ -26,7 +26,7 @@ const LINES: Line[] = [
   { start: 5.8, end: 8.35, who: "ai", text: "2027년은 변화와 기회의 해입니다." },
   { start: 8.5, end: 9.7, who: "woman", text: "그래서 언제?" },
   { start: 9.85, end: 12.1, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
-  { start: 14.25, end: 16.1, who: "woman", text: "AI로 큰 흐름을 봤으니," },
+  { start: 15.05, end: 16.1, who: "woman", text: "큰 흐름을 봤으니," },
   { start: 16.12, end: 17.95, who: "woman", text: "구체적인 타이밍을 볼 차례!" },
   { start: 18.28, end: 19.83, who: "saju", text: "정미년, 불 기운 들어와." },
   { start: 19.85, end: 21.23, who: "saju", text: "3월엔 사람 조심," },
