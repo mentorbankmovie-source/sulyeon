@@ -11,9 +11,10 @@ export type AdWithEndingProps = {
   mainFrames: number; // 본편 길이(프레임)
   subtitles: Subtitle[];
   dub?: string;
+  ending?: boolean;
 };
 
-export const AdWithEnding: React.FC<AdWithEndingProps> = ({ main, mainFrames, subtitles, dub }) => {
+export const AdWithEnding: React.FC<AdWithEndingProps> = ({ main, mainFrames, subtitles, dub, ending = true }) => {
   const fill = { width: "100%", height: "100%" } as const;
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
@@ -23,9 +24,11 @@ export const AdWithEnding: React.FC<AdWithEndingProps> = ({ main, mainFrames, su
             {dub ? <Audio src={staticFile(dub)} /> : null}
           <Subtitles subtitles={subtitles} />
         </Series.Sequence>
-        <Series.Sequence durationInFrames={MOON_ENDING_FRAMES}>
+        {ending ? (
+            <Series.Sequence durationInFrames={MOON_ENDING_FRAMES}>
           <OffthreadVideo src={staticFile("endcard/ending-logo-notice.mp4")} style={fill} />
         </Series.Sequence>
+          ) : null}
       </Series>
     </AbsoluteFill>
   );
