@@ -6,11 +6,12 @@ import { MOON_ENDING_FRAMES } from "./AdWithEnding";
 // AI 사주 vs 사주천궁 비교 광고 (세로). 본편 30초 + 달 엔딩 8초.
 // 화면 표시는 최소로: AI 구간의 "AI 사용중" 표시, 전환 문구 한 줄, 아래 자막.
 // 대비는 자막 색(AI 답 = 하늘색, 사주 선생님 답 = 금색)으로 준다.
-export const AI_VS_MAIN_FRAMES = 686; // 원본 721에서 한숨 장면 35프레임을 뺌
+export const AI_VS_MAIN_FRAMES = 825; // 한숨 장면을 빼고 전화 거는 장면(139프레임)을 넣음
 export const AI_VS_FRAMES = AI_VS_MAIN_FRAMES + MOON_ENDING_FRAMES;
 
 const AI_START = 5.04;
-const SAJU_START = 12.417;
+const SAJU_START = 18.208;
+const AI_END = 13.5; // 노트북을 덮어 구슬이 꺼지는 시점
 
 const BLUE = "#9fd8ff";
 const GOLD = "#ffd97a";
@@ -25,15 +26,17 @@ const LINES: Line[] = [
   { start: 5.8, end: 8.35, who: "ai", text: "2027년은 변화와 기회의 해입니다." },
   { start: 8.5, end: 9.7, who: "woman", text: "그래서 언제?" },
   { start: 9.85, end: 12.1, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
-  { start: 12.49, end: 14.04, who: "saju", text: "정미년, 불 기운 들어와." },
-  { start: 14.06, end: 15.44, who: "saju", text: "3월엔 사람 조심," },
-  { start: 15.46, end: 16.82, who: "saju", text: "5월엔 돈 들어오고," },
-  { start: 16.84, end: 18.19, who: "saju", text: "9월엔 이직 문 열려." },
-  { start: 18.74, end: 20.09, who: "woman", text: "월까지 나와요?" },
-  { start: 20.24, end: 22.44, who: "saju", text: "AI는 방향, 사주는 타이밍." },
-  { start: 22.64, end: 23.62, who: "saju", text: "운은 누구한테나 와." },
-  { start: 23.64, end: 25.99, who: "saju", text: "언제 오는지 아는 사람만 잡지." },
-  { start: 26.04, end: 28.34, who: "saju", text: "2027년, 사주천궁." },
+  { start: 14.25, end: 16.1, who: "woman", text: "AI로 큰 흐름을 봤으니," },
+  { start: 16.12, end: 17.95, who: "woman", text: "구체적인 타이밍을 볼 차례!" },
+  { start: 18.28, end: 19.83, who: "saju", text: "정미년, 불 기운 들어와." },
+  { start: 19.85, end: 21.23, who: "saju", text: "3월엔 사람 조심," },
+  { start: 21.25, end: 22.61, who: "saju", text: "5월엔 돈 들어오고," },
+  { start: 22.63, end: 23.98, who: "saju", text: "9월엔 이직 문 열려." },
+  { start: 24.53, end: 25.88, who: "woman", text: "월까지 나와요?" },
+  { start: 26.03, end: 28.23, who: "saju", text: "AI는 방향, 사주는 타이밍." },
+  { start: 28.43, end: 29.41, who: "saju", text: "운은 누구한테나 와." },
+  { start: 29.43, end: 31.78, who: "saju", text: "언제 오는지 아는 사람만 잡지." },
+  { start: 31.83, end: 34.13, who: "saju", text: "2027년, 사주천궁." },
 ];
 
 const COLOR: Record<Who, string> = { woman: "#ffffff", ai: BLUE, saju: GOLD };
@@ -75,7 +78,7 @@ const AiStatus: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const o = interpolate(t, [AI_START, AI_START + 0.3, SAJU_START - 0.2, SAJU_START], [0, 1, 1, 0], clamp);
+  const o = interpolate(t, [AI_START, AI_START + 0.3, AI_END - 0.4, AI_END], [0, 1, 1, 0], clamp);
   const blink = 0.55 + 0.45 * Math.sin(t * Math.PI * 2);
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: o }}>
