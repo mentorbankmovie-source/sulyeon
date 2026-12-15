@@ -22,7 +22,7 @@ type Who = "woman" | "ai" | "saju";
 type Line = { start: number; end: number; who: Who; text: string };
 
 const LINES: Line[] = [
-  { start: 0.5, end: 4.3, who: "woman", text: "요즘 AI 어떻게 사용하세요?" },
+  { start: 0.25, end: 4.35, who: "woman", text: "요즘 AI 어떻게 사용하세요?" },
   { start: 5.8, end: 8.35, who: "ai", text: "2027년은 변화와 기회의 해입니다." },
   { start: 8.5, end: 9.7, who: "woman", text: "그래서 언제?" },
   { start: 11.1, end: 13.45, who: "ai", text: "구체적인 시기는 개인차가 있습니다." },
