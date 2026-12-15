@@ -121,7 +121,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ main: "family/main.mp4", mainFrames: 721, subtitles: FAMILY_SUBTITLES }}
       />
       <Composition id="LectureAd" component={LectureAd} durationInFrames={LECTURE_TOTAL_FRAMES} fps={FPS} width={1920} height={1080} />
-      <Composition id="GrandmaAd" component={AdWithEnding} durationInFrames={721} fps={FPS} width={1920} height={1080} defaultProps={{ main: "grandma/main.mp4", mainFrames: 721, subtitles: GRANDMA_SUBTITLES, ending: false }} />
+      <Composition id="GrandmaAd" component={AdWithEnding} durationInFrames={721 + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "grandma/main.mp4", mainFrames: 721, subtitles: GRANDMA_SUBTITLES }} />
       <Composition
         id="SparkleLyrics"
         component={SparkleLyrics}
