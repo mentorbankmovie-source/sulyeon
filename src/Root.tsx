@@ -7,6 +7,7 @@ import { SheepFengshui, SHEEP_FRAMES } from "./SheepFengshui";
 import { AdWithEnding, MOON_ENDING_FRAMES } from "./AdWithEnding";
 import { LectureAd, LECTURE_TOTAL_FRAMES } from "./LectureAd";
 import { GRANDMA_SUBTITLES } from "./grandmaSubtitles";
+import { AiVsSaju, AI_VS_FRAMES } from "./AiVsSaju";
 import { FAMILY_SUBTITLES } from "./familySubtitles";
 import { RABBIT_SUBTITLES } from "./rabbitSubtitles";
 import { SheepWithEnding, SHEEP_WITH_ENDING_FRAMES } from "./SheepWithEnding";
@@ -121,6 +122,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ main: "family/main.mp4", mainFrames: 721, subtitles: FAMILY_SUBTITLES }}
       />
       <Composition id="LectureAd" component={LectureAd} durationInFrames={LECTURE_TOTAL_FRAMES} fps={FPS} width={1920} height={1080} />
+      <Composition id="AiVsSaju" component={AiVsSaju} durationInFrames={AI_VS_FRAMES} fps={FPS} width={1080} height={1920} />
       <Composition id="GrandmaAd" component={AdWithEnding} durationInFrames={721 + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "grandma/main.mp4", mainFrames: 721, subtitles: GRANDMA_SUBTITLES, dub: "grandma/dub.wav" }} />
       <Composition
         id="SparkleLyrics"
