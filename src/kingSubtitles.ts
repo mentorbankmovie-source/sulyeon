@@ -4,7 +4,7 @@ import type { Subtitle } from "./subtitles";
 export const KING_MAIN_FRAMES = 715;
 export const KING_SUBTITLES: Subtitle[] = [
   { start: 2.9, end: 4.6, text: "내년 이 나라의 운이 어떠하냐." },
-  { start: 8.4, end: 11.75, text: "전하, 아뢰옵기 황공하오나" },
+  { start: 8.4, end: 11.75, text: "전하, 아뢰옵기 황송하오나" },
   { start: 11.84, end: 13.95, text: "봄에는 곳간을 아끼시고," },
   { start: 13.97, end: 16.6, text: "가을에 큰 경사가 있사옵니다." },
   { start: 21.0, end: 23.5, text: "나도 저런 사람이 있었으면." },
