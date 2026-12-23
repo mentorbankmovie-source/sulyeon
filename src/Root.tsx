@@ -1,3 +1,5 @@
+import { DELIVERY_MAIN_FRAMES, DELIVERY_SUBTITLES } from "./deliverySubtitles";
+import { Fail2027Ad, FAIL2027_FRAMES } from "./Fail2027Ad";
 import { Composition } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { SparkleLyrics, SPARKLE_FPS, SPARKLE_FRAMES } from "./SparkleLyrics";
@@ -131,6 +133,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="DessertAd" component={AdWithEnding} durationInFrames={721 + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "dessert/main.mp4", mainFrames: 721, subtitles: DESSERT_SUBTITLES, dub: "dessert/dub.wav" }} />
       <Composition id="SoccerAd" component={AdWithEnding} durationInFrames={SOCCER_MAIN_FRAMES + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "soccer/main.mp4", mainFrames: SOCCER_MAIN_FRAMES, subtitles: SOCCER_SUBTITLES }} />
       <Composition id="TeamleadAd" component={AdWithEnding} durationInFrames={TEAMLEAD_MAIN_FRAMES + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "teamlead/main.mp4", mainFrames: TEAMLEAD_MAIN_FRAMES, subtitles: TEAMLEAD_SUBTITLES }} />
+      <Composition id="DeliveryAd" component={AdWithEnding} durationInFrames={DELIVERY_MAIN_FRAMES + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "delivery/main.mp4", mainFrames: DELIVERY_MAIN_FRAMES, subtitles: DELIVERY_SUBTITLES }} />
+      <Composition id="Fail2027Ad" component={Fail2027Ad} durationInFrames={FAIL2027_FRAMES} fps={FPS} width={1080} height={1920} />
       <Composition id="GrandmaAd" component={AdWithEnding} durationInFrames={721 + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "grandma/main.mp4", mainFrames: 721, subtitles: GRANDMA_SUBTITLES, dub: "grandma/dub.wav" }} />
       <Composition
         id="SparkleLyrics"

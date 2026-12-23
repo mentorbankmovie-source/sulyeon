@@ -140,7 +140,7 @@ const SwitchLine: React.FC = () => {
 
 
 // 가로 엔딩을 세로 화면에: 뒤에는 흐리게 확대한 같은 영상, 가운데에 원래 영상
-const VerticalEnding: React.FC = () => {
+export const VerticalEnding: React.FC = () => {
   const src = staticFile("endcard/ending-logo-notice.mp4");
   return (
     <AbsoluteFill style={{ backgroundColor: "#0b1024" }}>
