@@ -1,5 +1,5 @@
 import "@fontsource/noto-sans-kr/700.css";
-import { AbsoluteFill, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 // "운이 방전됐을 땐 전화 한 통 충전" 광고: 하단 배터리 표시
 // 처음엔 방전(빨간 테두리 깜빡임) → 전화 상담 중 한 칸씩 충전 → 변신 장면에서 초록색 완충
@@ -13,7 +13,18 @@ const RED = "#ff3b30";
 const GREEN = "#34d058";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-export const BatteryAd: React.FC = () => {
+export const BatteryAd: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black" }}>
+    <Sequence durationInFrames={BATTERY_FRAMES}>
+      <BatteryMain />
+    </Sequence>
+    <Sequence from={BATTERY_FRAMES}>
+      <OffthreadVideo src={staticFile("endcard/ending-logo-notice.mp4")} style={{ width: "100%", height: "100%" }} />
+    </Sequence>
+  </AbsoluteFill>
+);
+
+const BatteryMain: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
