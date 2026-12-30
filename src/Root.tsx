@@ -1,3 +1,4 @@
+import { DonationAd, DONATION_FRAMES } from "./DonationAd";
 import { BatteryAd, BATTERY_FRAMES } from "./BatteryAd";
 import { DELIVERY_MAIN_FRAMES, DELIVERY_SUBTITLES } from "./deliverySubtitles";
 import { Fail2027Ad, FAIL2027_FRAMES } from "./Fail2027Ad";
@@ -138,6 +139,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Fail2027Ad" component={Fail2027Ad} durationInFrames={FAIL2027_FRAMES} fps={FPS} width={1080} height={1920} />
       <Composition id="BatteryAd" component={BatteryAd} durationInFrames={BATTERY_FRAMES + MOON_ENDING_FRAMES} fps={FPS} width={1280} height={720} />
       <Composition id="WaterAd" component={AdWithEnding} durationInFrames={907 + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "water/main.mp4", mainFrames: 907, subtitles: [] }} />
+      <Composition id="DonationAd" component={DonationAd} durationInFrames={DONATION_FRAMES} fps={FPS} width={1920} height={1080} />
       <Composition id="GrandmaAd" component={AdWithEnding} durationInFrames={721 + MOON_ENDING_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{ main: "grandma/main.mp4", mainFrames: 721, subtitles: GRANDMA_SUBTITLES, dub: "grandma/dub.wav" }} />
       <Composition
         id="SparkleLyrics"
